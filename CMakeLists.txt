@@ -13,9 +13,12 @@ else()
     add_compile_options(-Wall -Wextra -pedantic -Werror)
 endif()
 
-add_library(ucg src/ucg.c src/ucg.h)
-
-add_executable(test_runner tests/test_runner.c)
-
-target_link_libraries(test_runner PRIVATE ucg)
-add_test(NAME All_Tests COMMAND test_runner)
+if (BUILD_SHARED_LIBS)
+    add_library(ucg SHARED src/ucg.c src/ucg.h)
+    add_compile_definitions(UCG_EXPORTS)
+else()
+    add_library(ucg src/ucg.c src/ucg.h)
+    add_executable(test_runner tests/test_runner.c)
+    target_link_libraries(test_runner PRIVATE ucg)
+    add_test(NAME All_Tests COMMAND test_runner)
+endif()
