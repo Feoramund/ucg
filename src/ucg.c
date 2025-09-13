@@ -42,7 +42,7 @@ const ucg_allocator ucg_default_allocator = {
 	NULL,
 };
 
-ucg_rune ucg_decode_rune(const uint8_t* str, ucg_int strlen, ucg_int* byte_iterator) {
+UCG_API ucg_rune ucg_decode_rune(const uint8_t* str, ucg_int strlen, ucg_int* byte_iterator) {
 	assert(str != NULL);
 	assert(byte_iterator != NULL);
 
@@ -119,7 +119,7 @@ ucg_int ucg_binary_search(ucg_rune value, const ucg_rune* table, ucg_int length,
 // The procedures below are accurate as of Unicode 15.1.0.
 //
 
-bool ucg_is_control(ucg_rune r) {
+UCG_API bool ucg_is_control(ucg_rune r) {
 	if (r <= 0x1F || (0x7F <= r && r <= 0x9F)) {
 		return true;
 	}
@@ -127,17 +127,17 @@ bool ucg_is_control(ucg_rune r) {
 }
 
 // Emoji_Modifier
-bool ucg_is_emoji_modifier(ucg_rune r) {
+UCG_API bool ucg_is_emoji_modifier(ucg_rune r) {
 	return 0x1F3FB <= r && r <= 0x1F3FF;
 }
 
 // Regional_Indicator
-bool ucg_is_regional_indicator(ucg_rune r) {
+UCG_API bool ucg_is_regional_indicator(ucg_rune r) {
 	return 0x1F1E6 <= r && r <= 0x1F1FF;
 }
 
 // General_Category=Enclosing_Mark
-bool ucg_is_enclosing_mark(ucg_rune r) {
+UCG_API bool ucg_is_enclosing_mark(ucg_rune r) {
 	switch (r) {
 	case 0x0488:
 	case 0x0489:
@@ -153,7 +153,7 @@ bool ucg_is_enclosing_mark(ucg_rune r) {
 }
 
 // Prepended_Concatenation_Mark
-bool ucg_is_prepended_concatenation_mark(ucg_rune r) {
+UCG_API bool ucg_is_prepended_concatenation_mark(ucg_rune r) {
 	switch (r) {
 	case 0x006DD:
 	case 0x0070F:
@@ -170,7 +170,7 @@ bool ucg_is_prepended_concatenation_mark(ucg_rune r) {
 }
 
 // General_Category=Spacing_Mark
-bool ucg_is_spacing_mark(ucg_rune r) {
+UCG_API bool ucg_is_spacing_mark(ucg_rune r) {
 	intptr_t p = ucg_binary_search(r, ucg_spacing_mark_ranges, UCG_TABLE_LEN(ucg_spacing_mark_ranges)/2, 2);
 	if (p >= 0 && ucg_spacing_mark_ranges[p] <= r && r <= ucg_spacing_mark_ranges[p+1]) {
 		return true;
@@ -179,7 +179,7 @@ bool ucg_is_spacing_mark(ucg_rune r) {
 }
 
 // General_Category=Nonspacing_Mark
-bool ucg_is_nonspacing_mark(ucg_rune r) {
+UCG_API bool ucg_is_nonspacing_mark(ucg_rune r) {
 	intptr_t p = ucg_binary_search(r, ucg_nonspacing_mark_ranges, UCG_TABLE_LEN(ucg_nonspacing_mark_ranges)/2, 2);
 	if (p >= 0 && ucg_nonspacing_mark_ranges[p] <= r && r <= ucg_nonspacing_mark_ranges[p+1]) {
 		return true;
@@ -188,7 +188,7 @@ bool ucg_is_nonspacing_mark(ucg_rune r) {
 }
 
 // Extended_Pictographic
-bool ucg_is_emoji_extended_pictographic(ucg_rune r) {
+UCG_API bool ucg_is_emoji_extended_pictographic(ucg_rune r) {
 	intptr_t p = ucg_binary_search(r, ucg_emoji_extended_pictographic_ranges, UCG_TABLE_LEN(ucg_emoji_extended_pictographic_ranges)/2, 2);
 	if (p >= 0 && ucg_emoji_extended_pictographic_ranges[p] <= r && r <= ucg_emoji_extended_pictographic_ranges[p+1]) {
 		return true;
@@ -197,7 +197,7 @@ bool ucg_is_emoji_extended_pictographic(ucg_rune r) {
 }
 
 // Grapheme_Extend
-bool ucg_is_grapheme_extend(ucg_rune r) {
+UCG_API bool ucg_is_grapheme_extend(ucg_rune r) {
 	intptr_t p = ucg_binary_search(r, ucg_grapheme_extend_ranges, UCG_TABLE_LEN(ucg_grapheme_extend_ranges)/2, 2);
 	if (p >= 0 && ucg_grapheme_extend_ranges[p] <= r && r <= ucg_grapheme_extend_ranges[p+1]) {
 		return true;
@@ -207,22 +207,22 @@ bool ucg_is_grapheme_extend(ucg_rune r) {
 
 
 // Hangul_Syllable_Type=Leading_Jamo
-bool ucg_is_hangul_syllable_leading(ucg_rune r) {
+UCG_API bool ucg_is_hangul_syllable_leading(ucg_rune r) {
 	return (0x1100 <= r && r <= 0x115F) || (0xA960 <= r && r <= 0xA97C);
 }
 
 // Hangul_Syllable_Type=Vowel_Jamo
-bool ucg_is_hangul_syllable_vowel(ucg_rune r) {
+UCG_API bool ucg_is_hangul_syllable_vowel(ucg_rune r) {
 	return (0x1160 <= r && r <= 0x11A7) || (0xD7B0 <= r && r <= 0xD7C6);
 }
 
 // Hangul_Syllable_Type=Trailing_Jamo
-bool ucg_is_hangul_syllable_trailing(ucg_rune r) {
+UCG_API bool ucg_is_hangul_syllable_trailing(ucg_rune r) {
 	return (0x11A8 <= r && r <= 0x11FF) || (0xD7CB <= r && r <= 0xD7FB);
 }
 
 // Hangul_Syllable_Type=LV_Syllable
-bool ucg_is_hangul_syllable_lv(ucg_rune r) {
+UCG_API bool ucg_is_hangul_syllable_lv(ucg_rune r) {
 	intptr_t p = ucg_binary_search(r, ucg_hangul_syllable_lv_singlets, UCG_TABLE_LEN(ucg_hangul_syllable_lv_singlets), 1);
 	if (p >= 0 && r == ucg_hangul_syllable_lv_singlets[p]) {
 		return true;
@@ -231,7 +231,7 @@ bool ucg_is_hangul_syllable_lv(ucg_rune r) {
 }
 
 // Hangul_Syllable_Type=LVT_Syllable
-bool ucg_is_hangul_syllable_lvt(ucg_rune r) {
+UCG_API bool ucg_is_hangul_syllable_lvt(ucg_rune r) {
 	intptr_t p = ucg_binary_search(r, ucg_hangul_syllable_lvt_ranges, UCG_TABLE_LEN(ucg_hangul_syllable_lvt_ranges)/2, 2);
 	if (p >= 0 && ucg_hangul_syllable_lvt_ranges[p] <= r && r <= ucg_hangul_syllable_lvt_ranges[p+1]) {
 		return true;
@@ -241,7 +241,7 @@ bool ucg_is_hangul_syllable_lvt(ucg_rune r) {
 
 
 // Indic_Syllabic_Category=Consonant_Preceding_Repha
-bool ucg_is_indic_consonant_preceding_repha(ucg_rune r) {
+UCG_API bool ucg_is_indic_consonant_preceding_repha(ucg_rune r) {
 	switch (r) {
 	case 0x00D4E:
 	case 0x11941:
@@ -253,7 +253,7 @@ bool ucg_is_indic_consonant_preceding_repha(ucg_rune r) {
 }
 
 // Indic_Syllabic_Category=Consonant_Prefixed
-bool ucg_is_indic_consonant_prefixed(ucg_rune r) {
+UCG_API bool ucg_is_indic_consonant_prefixed(ucg_rune r) {
 	switch (r) {
 	case 0x1193F:
 	case 0x11A3A:
@@ -267,7 +267,7 @@ bool ucg_is_indic_consonant_prefixed(ucg_rune r) {
 }
 
 // Indic_Conjunct_Break=Linker
-bool ucg_is_indic_conjunct_break_linker(ucg_rune r) {
+UCG_API bool ucg_is_indic_conjunct_break_linker(ucg_rune r) {
 	switch (r) {
 	case 0x094D:
 	case 0x09CD:
@@ -281,7 +281,7 @@ bool ucg_is_indic_conjunct_break_linker(ucg_rune r) {
 }
 
 // Indic_Conjunct_Break=Consonant
-bool ucg_is_indic_conjunct_break_consonant(ucg_rune r) {
+UCG_API bool ucg_is_indic_conjunct_break_consonant(ucg_rune r) {
 	intptr_t p = ucg_binary_search(r, ucg_indic_conjunct_break_consonant_ranges, UCG_TABLE_LEN(ucg_indic_conjunct_break_consonant_ranges)/2, 2);
 	if (p >= 0 && ucg_indic_conjunct_break_consonant_ranges[p] <= r && r <= ucg_indic_conjunct_break_consonant_ranges[p+1]) {
 		return true;
@@ -290,7 +290,7 @@ bool ucg_is_indic_conjunct_break_consonant(ucg_rune r) {
 }
 
 // Indic_Conjunct_Break=Extend
-bool ucg_is_indic_conjunct_break_extend(ucg_rune r) {
+UCG_API bool ucg_is_indic_conjunct_break_extend(ucg_rune r) {
 	intptr_t p = ucg_binary_search(r, ucg_indic_conjunct_break_extend_ranges, UCG_TABLE_LEN(ucg_indic_conjunct_break_extend_ranges)/2, 2);
 	if (p >= 0 && ucg_indic_conjunct_break_extend_ranges[p] <= r && r <= ucg_indic_conjunct_break_extend_ranges[p+1]) {
 		return true;
@@ -306,7 +306,7 @@ Indic_Syllabic_Category = Consonant_Prefixed, or
 Prepended_Concatenation_Mark = Yes
 ```
 */
-bool ucg_is_gcb_prepend_class(ucg_rune r) {
+UCG_API bool ucg_is_gcb_prepend_class(ucg_rune r) {
 	return ucg_is_indic_consonant_preceding_repha(r) || ucg_is_indic_consonant_prefixed(r) || ucg_is_prepended_concatenation_mark(r);
 }
 
@@ -323,7 +323,7 @@ U+200C ZERO WIDTH NON-JOINER
 plus a few General_Category = Spacing_Mark needed for canonical equivalence.
 ```
 */
-bool ucg_is_gcb_extend_class(ucg_rune r) {
+UCG_API bool ucg_is_gcb_extend_class(ucg_rune r) {
 	return ucg_is_grapheme_extend(r) || ucg_is_emoji_modifier(r);
 }
 
@@ -390,7 +390,7 @@ typedef struct {
 } ucg_decoder_state;
 
 
-ucg_int ucg_grapheme_count(
+UCG_API ucg_int ucg_grapheme_count(
 	const uint8_t* str,
 	ucg_int str_len,
 
@@ -448,7 +448,7 @@ void _ucg_decode_grapheme_clusters_deferred_step(
 	state->continue_sequence = false;
 }
 
-ucg_int ucg_decode_grapheme_clusters(
+UCG_API ucg_int ucg_decode_grapheme_clusters(
 	ucg_allocator* allocator,
 	const uint8_t* str,
 	ucg_int str_len,
